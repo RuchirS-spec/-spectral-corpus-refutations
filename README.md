@@ -30,6 +30,13 @@ that family:
 | 2348128 | Randić ≤ λ1 + rank(A)^diam | 744 | +57.45 |
 | 2348238 | Randić ≤ λ1 + diam^rank(A) | 573 | +27.15 |
 
+## Proofs of 1,021 open conjectures
+
+See [`PROOFS.md`](PROOFS.md). Adding the report's Theorem 31 (R > λ2 + 1, not in the archive's lemma
+library) to the proved lemmas lets an SMT prover settle 1,021 open conjectures: 848 of them need
+Theorem 31. 986 are confirmed by a second, independent solver (cvc5). Five are also certified as
+proof terms by Physika's CIC kernel.
+
 ## Table 1 ("conjectures that resist AI")
 
 See [`TABLE1_NOTE.md`](TABLE1_NOTE.md). Five rows of the report's Table 1 (ids 1053470, 2632229,

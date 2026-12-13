@@ -30,6 +30,13 @@ that family:
 | 2348128 | Randić ≤ λ1 + rank(A)^diam | 744 | +57.45 |
 | 2348238 | Randić ≤ λ1 + diam^rank(A) | 573 | +27.15 |
 
+## Table 1 ("conjectures that resist AI")
+
+See [`TABLE1_NOTE.md`](TABLE1_NOTE.md). Five rows of the report's Table 1 (ids 1053470, 2632229,
+2632294, 2632199, 1474760) follow from the report's own Theorem 31 (R > λ2 + 1) and Corollary 8
+(rk(A) ≥ diam). Rows 2 and 3 reduce to graphs with a dominating vertex, where the barbell-plus-apex
+family shows that the constant √2 is sharp.
+
 ## Method
 
 1. **Blow-up invariants from quotients.** Each vertex i of a connected template H (2–7 vertices, every

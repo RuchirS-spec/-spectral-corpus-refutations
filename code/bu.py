@@ -112,13 +112,14 @@ def blowup_invariants(H, c, s):
         si, sj = s[:, iu[0][mask]], s[:, iu[1][mask]]; di, dj = d[:, iu[0][mask]], d[:, iu[1][mask]]
         R = Rin + (si * sj / np.sqrt(di * dj)).sum(1)
     # distances: template distances, intra-part distance 1 (clique) / 2 (independent), 0 if singleton
-    DH = nx.floyd_warshall_numpy(nx.from_numpy_array(H))
+    from scipy.sparse.csgraph import shortest_path
+    DH = shortest_path(np.ascontiguousarray(H), unweighted=True, directed=False)
     off = DH.copy(); np.fill_diagonal(off, 0); eo = off.max(1)
     intra = np.where(s > 1, np.where(c == 1, 1.0, 2.0), 0.0)
     ecc = np.maximum(eo[None, :], intra)
     rad, dia = ecc.min(1), ecc.max(1)
     # directed edge types: (this endpoint dv, other endpoint du)
-    ed = [(i, j) for i in range(h) for j in range(h) if i != j and H[i, j]]
+    ed = list(zip(*np.nonzero(H)))
     dv = [d[:, i] for i, j in ed] + [np.where(s[:, i] > 1, d[:, i], np.nan) for i in range(h)]
     du = [d[:, j] for i, j in ed] + [np.where((s[:, i] > 1) & (c[:, i] == 1), d[:, i], np.nan) for i in range(h)]
     dv = np.stack(dv, 1); du = np.stack(du, 1)

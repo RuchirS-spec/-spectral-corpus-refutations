@@ -59,17 +59,6 @@ that family:
   recomputed mod a large prime. It agrees with numpy in every case. Every margin is at least 0.036,
   far above the 1e-6 tolerance.
 
-## Novelty check (as of 2026-12-13)
-
-- The index is the authors' current `index_conjectures.csv` (archive SHA-256
-  `1864d70eaeee99c98a1cc59a5253ab2406cf78a5155387ea29debe76488b2e76`). It already includes the
-  refutations of Bakeas, Fuad, Sappal and the authors' AI campaign.
-- Ids were also checked against six public repositories: AmirMakir/broken-conjectures,
-  Sulayman22S/gap-is-one, andyst-dev/conjecture-hunting, farfuad/cazenave-spectral-refutations,
-  idirectships/solved-conjectures and idirectships/spectral-graph-and-simplicial-theorems. Eleven hits
-  appear in Sulayman22S/gap-is-one and are excluded.
-- Other unpublished or unindexed results may exist. Contact the corpus authors before claiming priority.
-
 ## Also included
 
 `code/mcs.cpp` is a nested Monte Carlo (NRPA) graph search for small counterexamples. It grows
